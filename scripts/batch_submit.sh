@@ -40,7 +40,7 @@ SNAP=$RUN/.code
 mkdir -p $RUN $POOLS $LOGS
 if [ "$DRY" != "1" ]; then
   TREES=$(git rev-parse HEAD:finddel HEAD:bench | paste -sd' ')     # the code the jobs run; scripts/ and docs/ commits do not change it
-  flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git archive HEAD | tar -x -C $SNAP && echo $SHA > $SNAP/.sha && echo '$TREES' > $SNAP/.trees; }"
+  flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git archive HEAD | tar -x -C $SNAP && echo $SHA > $SNAP/.sha && echo '$TREES' > $SNAP/.trees; }; bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh $SNAP"
   [ "$(cat $SNAP/.trees 2>/dev/null || echo none)" = "$TREES" ] || { echo "$SNAP holds code $(cat $SNAP/.sha) whose finddel/ + bench/ differ from HEAD $SHA: a run folder is one code version, use a new tag"; exit 1; }
 fi
 JOBS=$RUN/jobs.tsv

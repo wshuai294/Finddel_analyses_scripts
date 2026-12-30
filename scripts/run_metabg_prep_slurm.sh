@@ -18,7 +18,7 @@ ROOT=${4:-/groups/banfield/projects/multienv/findel/sim/iso_pair_metabg_v1}
 SRC_ROOT=${SRC_ROOT:-/groups/banfield/projects/multienv/findel/sim/iso_pair_v1/cases}
 PAIRS=${PAIRS:-$ROOT/pairs_metabg.tsv}
 REPO=$(readlink -f "${FINDDEL_REPO:-${SLURM_SUBMIT_DIR:?run with sbatch from the repo root, or set FINDDEL_REPO}}")
-[ -s "$REPO/bench/build_metabg_case.py" ] || { echo "no bench/build_metabg_case.py under $REPO: set FINDDEL_REPO"; exit 2; }
+[ -s "$REPO/finddel/cli.py" ] || { echo "no finddel/cli.py under $REPO: set FINDDEL_REPO"; exit 2; }   # bench/ comes from the analysis repository (bench/snapshot_analyses.sh)
 [ -s "$PAIRS" ] || { echo "no pairs table $PAIRS (build_metabg_case.py select)"; exit 2; }
 SNAPROOT=/groups/banfield/projects/multienv/findel/logs/pair_snap
 COMMIT=$(git -C "$REPO" rev-parse --short HEAD); SNAP=$SNAPROOT/$COMMIT
@@ -27,8 +27,9 @@ mkdir -p "$SNAPROOT" "$ROOT/bg" "$ROOT/screen"
   flock 9
   if [ ! -e "$SNAP/.complete" ]; then
     rm -rf "$SNAP"; mkdir -p "$SNAP"
-    git -C "$REPO" archive HEAD | tar -x -C "$SNAP" && touch "$SNAP/.complete"
+    git -C "$REPO" archive HEAD | tar -x -C "$SNAP" && bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh "$SNAP" && touch "$SNAP/.complete"
   fi
+  [ ! -e "$SNAP/.complete" ] || bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh "$SNAP"     # an existing snapshot: the note when its bench/ is of another analyses commit
 ) 9>"$SNAPROOT/.lock"
 [ -e "$SNAP/.complete" ] || { echo "snapshot $SNAP failed"; exit 2; }
 source "${CONDA_SH:-/shared/software/miniconda3/latest/etc/profile.d/conda.sh}" && conda activate finddel

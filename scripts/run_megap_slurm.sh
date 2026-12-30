@@ -33,7 +33,7 @@ MI=0.98; MS=2
 # (2026-09-17: seven of forty genomes lost their VCF to a live-tree edit).
 SNAP=$ROOT/.code/job_${SLURM_JOB_ID:-local}
 mkdir -p $(dirname $SNAP)
-flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP; }"
+flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP; }; bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh $SNAP"
 export FINDDEL_ROOT=$SNAP
 cd $SNAP
 

@@ -16,7 +16,7 @@
 set -uo pipefail
 MAN=${1:?manifest.tsv}
 REPO=$(readlink -f "${FINDDEL_REPO:-${SLURM_SUBMIT_DIR:?run with sbatch from the repo root, or set FINDDEL_REPO}}")
-[ -s "$REPO/bench/run_pair_case.sh" ] || { echo "no bench/run_pair_case.sh under $REPO: set FINDDEL_REPO"; exit 2; }
+[ -s "$REPO/finddel/cli.py" ] || { echo "no finddel/cli.py under $REPO: set FINDDEL_REPO"; exit 2; }   # bench/ comes from the analysis repository (bench/snapshot_analyses.sh)
 LINE=$(sed -n "$(( ${SLURM_ARRAY_TASK_ID:-1} + 1 ))p" "$MAN")      # row k = line k+1 (line 1 is the header)
 [ -n "$LINE" ] || { echo "no manifest row ${SLURM_ARRAY_TASK_ID:-1} in $MAN"; exit 2; }
 CASE=$(echo "$LINE" | cut -f10)
@@ -28,8 +28,9 @@ mkdir -p "$SNAPROOT"
   flock 9
   if [ ! -e "$SNAP/.complete" ]; then
     rm -rf "$SNAP"; mkdir -p "$SNAP"
-    git -C "$REPO" archive HEAD | tar -x -C "$SNAP" && touch "$SNAP/.complete"
+    git -C "$REPO" archive HEAD | tar -x -C "$SNAP" && bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh "$SNAP" && touch "$SNAP/.complete"
   fi
+  [ ! -e "$SNAP/.complete" ] || bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh "$SNAP"     # an existing snapshot: the note when its bench/ is of another analyses commit
 ) 9>"$SNAPROOT/.lock"
 [ -e "$SNAP/.complete" ] || { echo "snapshot $SNAP failed"; exit 2; }
 export FINDDEL_ROOT=$SNAP

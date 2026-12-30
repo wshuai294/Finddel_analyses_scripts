@@ -23,7 +23,7 @@ SNAP=/groups/banfield/projects/multienv/findel/results/susan_nc/.code/job_${SLUR
 # lock (2026-09-21, job 1208129: twenty concurrent `tar -x` into one directory printed "Cannot open: File exists";
 # the result was intact that time, but a python import during another task's unlink + rewrite would not be).
 mkdir -p $(dirname $SNAP)
-flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP; }"
+flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP; }; bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh $SNAP"
 export FINDDEL_ROOT=$SNAP
 cd $SNAP
 

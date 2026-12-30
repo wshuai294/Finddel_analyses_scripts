@@ -30,7 +30,7 @@ DROP_TAGS=MM,ML,fi,fp,ri,rn,ip,pw,sn,ac,bx,ec,fn,ma,np,rp,rq,we,ws,zm,qs,qe,bc,b
 
 SNAP=${SNAP:-$ROOT/.code/job_${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID:-local}}}
 mkdir -p $(dirname $SNAP)
-flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP; }"
+flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP; }; bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh $SNAP"
 export FINDDEL_ROOT=$SNAP
 cd $SNAP
 

@@ -24,7 +24,7 @@ T=${THREADS:-${SLURM_CPUS_ON_NODE:-8}}
 # genomes lost their VCF to a live-tree edit). The extraction is serialised with a lock (2026-09-21, job 1208129).
 SNAP=${SNAP:-$ROOT/.code/job_${SLURM_JOB_ID:-local}}
 mkdir -p $(dirname $SNAP)
-flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP; }"
+flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP; }; bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh $SNAP"
 export FINDDEL_ROOT=$SNAP
 cd $SNAP
 echo "code: $(cat $SNAP/.sha 2>/dev/null || git -C /home/shuaiw/Finddel rev-parse --short HEAD) frozen in $SNAP"

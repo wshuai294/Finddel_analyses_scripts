@@ -24,7 +24,7 @@ if [ "$CMD" = prepare ]; then
   SHA=$(git rev-parse --short HEAD); GAP=$B/runs/annot_gap_$(date +%F)_$SHA
   [ ! -e $GAP/tasks.tsv ] || { echo "$GAP/tasks.tsv exists: one task list per gap run"; exit 1; }
   mkdir -p $GAP/.code $GAP/manifests
-  git archive HEAD | tar -x -C $GAP/.code && echo $SHA > $GAP/.code/.sha
+  git archive HEAD | tar -x -C $GAP/.code && echo $SHA > $GAP/.code/.sha && bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh $GAP/.code
   cp scripts/run_gapfill_annot_task.sh scripts/gapfill_annot_submit.sh $GAP/.code/scripts/   # not committed yet: frozen by copy
   $PY - "$REL" "$GAP" "$B" <<'EOF'
 import os, sys

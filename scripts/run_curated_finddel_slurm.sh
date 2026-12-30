@@ -35,7 +35,7 @@ T=${SLURM_CPUS_ON_NODE:-8}
 
 SNAP=${SNAP:-$RUN/.code}
 mkdir -p $(dirname $SNAP)
-flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP && git -C /home/shuaiw/Finddel rev-parse --short HEAD > $SNAP/.sha; }"
+flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP && git -C /home/shuaiw/Finddel rev-parse --short HEAD > $SNAP/.sha; }; bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh $SNAP"
 export FINDDEL_ROOT=$SNAP
 cd $SNAP
 

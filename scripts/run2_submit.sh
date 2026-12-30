@@ -24,7 +24,7 @@ SHA=$(git rev-parse --short HEAD)
 SNAP=$ROOT/.code/$SHA
 mkdir -p $(dirname $SNAP) /groups/banfield/projects/multienv/findel/logs
 if [ "$DRY" != "1" ]; then
-  flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git archive HEAD | tar -x -C $SNAP && echo $SHA > $SNAP/.sha; }"
+  flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git archive HEAD | tar -x -C $SNAP && echo $SHA > $SNAP/.sha; }; bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh $SNAP"
 fi
 export SNAP ROOT RUN2
 echo "code $SHA frozen in $SNAP; target ${TARGET}x; $CONC concurrent tasks per array"

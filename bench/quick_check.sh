@@ -17,7 +17,7 @@
 #                   of <commit> on main (git merge-base); none -> the baseline arm of main's merge-base commit is BUILT
 #                   first (q_main_<hash> / full_main_<hash>, once per main commit)
 #   --no-pytest     skip tier 0 (pytest -n 12 --dist load, ~85 s; a failure stops the check). Tier 0 runs INSIDE the
-#                   commit's snapshot <LADDER_ROOT>/.code/<tag> (git archive of <commit>: finddel/ tests/ bench/), never
+#                   commit's snapshot <LADDER_ROOT>/.code/<tag> (git archive of <commit>: finddel/; tests/ bench/ of a commit after 68cba02 from the analysis repository), never
 #                   the working tree, so the tests certify the commit the tag names (HIGH-3, 2026-10-14: before, a
 #                   check of a branch or an older hash tested whatever tree another window had checked out)
 # Stage reuse: REUSE_FROM=<baseline> REUSE_STAGES=auto (run_ladder.sh: stages whose finddel modules did not change
@@ -66,7 +66,7 @@ bash bench/ladder_snapshot.sh $FULL $TAG || die "snapshot failed"
 CODE=$LADDER_ROOT/.code/$TAG
 # mechanism 1: the commit may be from before the rename (package under the old name)
 PKG=finddel; [ -d $CODE/finddel ] || PKG=findel
-[ -d $CODE/tests ] && [ -d $CODE/$PKG ] || die "snapshot $CODE has no tests/ or $PKG/ (git archive of $SHORT)"
+[ -d $CODE/tests ] && [ -d $CODE/$PKG ] || die "snapshot $CODE has no tests/ or $PKG/ (git archive of $SHORT; bench/snapshot_analyses.sh)"
 if [ $PYTEST = 1 ]; then
   echo "== pytest on the snapshot $CODE (commit $SHORT, not the working tree) ($(date '+%T'))"
   PL=$(mktemp -p $LADDER_ROOT pytest_${SHORT}_XXXX.log)   # shared disk: a --slurm job writes it from a compute node (login-node /tmp is not there)

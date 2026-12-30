@@ -20,7 +20,7 @@ fi
 SHA=$(git rev-parse --short HEAD)
 export SNAP=$ROOT/.code/$SHA
 mkdir -p $(dirname $SNAP) $ROOT/logs
-flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git archive HEAD | tar -x -C $SNAP && echo $SHA > $SNAP/.sha; }"
+flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git archive HEAD | tar -x -C $SNAP && echo $SHA > $SNAP/.sha; }; bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh $SNAP"
 
 one_isolate() {
   local s=$1 D=$ROOT/$1 log=$ROOT/logs/$1.log

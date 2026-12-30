@@ -30,7 +30,7 @@ T=${SLURM_CPUS_ON_NODE:-8}
 # the first tasks' extraction, see run_susan_circular_slurm.sh).
 SNAP=${SNAP:-$ROOT/.code/job_${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID:-local}}}
 mkdir -p $(dirname $SNAP)
-flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP; }"
+flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git -C /home/shuaiw/Finddel archive HEAD | tar -x -C $SNAP; }; bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh $SNAP"
 export FINDDEL_ROOT=$SNAP
 cd $SNAP
 

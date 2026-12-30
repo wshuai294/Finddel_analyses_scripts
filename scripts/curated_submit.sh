@@ -40,7 +40,7 @@ NPAIR=$(( $(wc -l < $C/manifest.tsv) - 1 )); NSAMP=$(( $(wc -l < $C/samples.tsv)
 mkdir -p $RUN ${RUN}_xs $LOGS
 if [ "$DRY" != "1" ]; then
   TREES=$(git rev-parse HEAD:finddel HEAD:bench | paste -sd' ')
-  flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git archive HEAD | tar -x -C $SNAP && echo $SHA > $SNAP/.sha && echo '$TREES' > $SNAP/.trees; }"
+  flock $SNAP.lock bash -c "[ -s $SNAP/finddel/cli.py ] || { mkdir -p $SNAP && git archive HEAD | tar -x -C $SNAP && echo $SHA > $SNAP/.sha && echo '$TREES' > $SNAP/.trees; }; bash /home/shuaiw/Finddel/bench/snapshot_analyses.sh $SNAP"
   if [ "$(cat $SNAP/.trees 2>/dev/null || echo none)" != "$TREES" ]; then
     # FROZEN=1: resubmit a stage of an existing run on its frozen code although HEAD's finddel/ or bench/ moved on
     # (other windows commit into the same tree); the jobs run $SNAP either way, only the wrappers come from the live tree

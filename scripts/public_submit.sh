@@ -21,7 +21,8 @@ TAG=$(date +%Y-%m-%d_%H%M%S)_$SHA     # seconds: two submissions within one minu
 SNAP=$ROOT/_code/$TAG                  # overwrote the first's job list (2026-11-13)
 [ -e $ROOT/_submissions/$TAG.tsv ] && { echo "submission $TAG exists already"; exit 1; }
 mkdir -p $SNAP $LOGS $ROOT/_submissions
-git -C $REPO archive HEAD scripts bench/public_hifi | tar -x -C $SNAP
+AG=${FINDDEL_ANALYSES_GIT:-/home/shuaiw/Finddel_analyses_scripts/.git}    # scripts/ and bench/ are the analysis repository's since 68cba02
+git --git-dir=$AG archive HEAD scripts bench/public_hifi | tar -x -C $SNAP && git --git-dir=$AG rev-parse HEAD > $SNAP/ANALYSES_COMMIT
 echo $SHA > $SNAP/.sha
 export CODE=$SNAP
 SAMPLES=$SNAP/bench/public_hifi/samples.tsv
