@@ -22,7 +22,8 @@ SNAP=$ROOT/_code/$TAG                  # overwrote the first's job list (2026-11
 [ -e $ROOT/_submissions/$TAG.tsv ] && { echo "submission $TAG exists already"; exit 1; }
 mkdir -p $SNAP $LOGS $ROOT/_submissions
 AG=${FINDDEL_ANALYSES_GIT:-/home/shuaiw/Finddel_analyses_scripts/.git}    # scripts/ and bench/ are the analysis repository's since 68cba02
-git --git-dir=$AG archive HEAD scripts bench/public_hifi | tar -x -C $SNAP && git --git-dir=$AG rev-parse HEAD > $SNAP/ANALYSES_COMMIT
+git --git-dir=$AG archive HEAD scripts | tar -x -C $SNAP && git --git-dir=$AG rev-parse HEAD > $SNAP/ANALYSES_COMMIT
+mkdir -p $SNAP/bench && cp -rp $REPO/bench/public_hifi $SNAP/bench/      # the sample tables are in no repository: frozen by this copy
 echo $SHA > $SNAP/.sha
 export CODE=$SNAP
 SAMPLES=$SNAP/bench/public_hifi/samples.tsv
